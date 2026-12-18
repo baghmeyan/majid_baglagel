@@ -38,7 +38,7 @@
       background-color: var(--card-cream);
       border: 1.5px solid var(--border-sand);
       border-radius: 20px;
-      padding: 32px 24px;
+      padding: 28px 22px 22px;
       max-width: 420px;
       width: 100%;
       text-align: center;
@@ -46,9 +46,9 @@
     }
 
     .logo-wrap {
-      width: 112px;
-      height: 112px;
-      margin: 0 auto 18px;
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 14px;
       border-radius: 50%;
       background-color: var(--box-beige);
       border: 2px solid var(--border-sand);
@@ -56,7 +56,7 @@
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      padding: 6px;
+      padding: 5px;
     }
 
     .logo-wrap img {
@@ -73,10 +73,16 @@
     }
 
     .subtitle {
-      font-size: 0.95rem;
+      font-size: 0.93rem;
       color: var(--brown-muted);
       line-height: 1.6;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
+    }
+
+    .accounts-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
     }
 
     .account-box {
@@ -84,7 +90,6 @@
       border: 1px dashed var(--brown-primary);
       border-radius: 14px;
       padding: 16px;
-      margin-bottom: 18px;
     }
 
     .account-label {
@@ -96,12 +101,13 @@
     }
 
     .account-number {
-      font-size: 1.75rem;
+      font-size: 1.7rem;
       font-weight: 800;
       letter-spacing: 2px;
       color: var(--brown-dark);
       direction: ltr;
       user-select: all;
+      margin-bottom: 14px;
     }
 
     .copy-btn {
@@ -109,9 +115,9 @@
       background-color: var(--brown-primary);
       color: #FFFFFF;
       border: none;
-      border-radius: 12px;
-      padding: 14px 20px;
-      font-size: 1.05rem;
+      border-radius: 11px;
+      padding: 12px 18px;
+      font-size: 1rem;
       font-weight: 700;
       cursor: pointer;
       transition: background-color 0.2s ease, transform 0.1s ease;
@@ -125,10 +131,14 @@
       transform: scale(0.98);
     }
 
+    .copy-btn.copied {
+      background-color: var(--success-green);
+    }
+
     .status-msg {
-      margin-top: 12px;
+      margin-top: 14px;
       min-height: 22px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 600;
       color: var(--success-green);
       opacity: 0;
@@ -149,35 +159,52 @@
 
     <h1>ماجد باقلاقل</h1>
     <p class="subtitle">
-      مرحباً بك، يمكنك نسخ رقم الحساب أدناه بضغطة زر واحدة لإتمام التحويل بسهولة ودقة.
+      مرحباً بك، يمكنك نسخ رقم الحساب المطلوب أدناه بضغطة زر واحدة لإتمام التحويل بسهولة ودقة.
     </p>
 
-    <div class="account-box">
-      <span class="account-label">حساب المشقاص</span>
-      <div class="account-number" id="accountNumber">254197007</div>
+    <div class="accounts-list">
+      <section class="account-box">
+        <span class="account-label">حساب المشقاص</span>
+        <div class="account-number" id="accountMishqas">254197007</div>
+        <button type="button" class="copy-btn" onclick="copyAccount('254197007', 'حساب المشقاص', this)">
+          نسخ رقم الحساب
+        </button>
+      </section>
+
+      <section class="account-box">
+        <span class="account-label">حساب البسيري</span>
+        <div class="account-number" id="accountBusairi">239126289</div>
+        <button type="button" class="copy-btn" onclick="copyAccount('239126289', 'حساب البسيري', this)">
+          نسخ رقم الحساب
+        </button>
+      </section>
     </div>
 
-    <button type="button" class="copy-btn" id="copyBtn" onclick="copyAccount()">
-      نسخ رقم الحساب
-    </button>
-
-    <div class="status-msg" id="statusMsg" role="status" aria-live="polite">
-      تم نسخ رقم الحساب (254197007) بنجاح!
-    </div>
+    <div class="status-msg" id="statusMsg" role="status" aria-live="polite"></div>
   </main>
 
   <script>
-    function copyAccount() {
-      const accountText = document.getElementById("accountNumber").textContent.trim();
+    let statusTimer = null;
+
+    function copyAccount(accountText, accountName, btnEl) {
       const statusEl = document.getElementById("statusMsg");
-      const btnEl = document.getElementById("copyBtn");
+      const allBtns = document.querySelectorAll(".copy-btn");
 
       const onCopied = () => {
-        statusEl.classList.add("show");
+        allBtns.forEach((btn) => {
+          btn.textContent = "نسخ رقم الحساب";
+          btn.classList.remove("copied");
+        });
         btnEl.textContent = "تم النسخ ✓";
-        setTimeout(() => {
+        btnEl.classList.add("copied");
+        statusEl.textContent = "تم نسخ رقم " + accountName + " (" + accountText + ") بنجاح!";
+        statusEl.classList.add("show");
+
+        clearTimeout(statusTimer);
+        statusTimer = setTimeout(() => {
           statusEl.classList.remove("show");
           btnEl.textContent = "نسخ رقم الحساب";
+          btnEl.classList.remove("copied");
         }, 2500);
       };
 
