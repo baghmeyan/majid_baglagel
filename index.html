@@ -153,7 +153,7 @@
     </p>
 
     <div class="account-box">
-      <span class="account-label">حساب ماجد باقلاقل</span>
+      <span class="account-label">حساب المشقاص</span>
       <div class="account-number" id="accountNumber">254197007</div>
     </div>
 
@@ -167,14 +167,6 @@
   </main>
 
   <script>
-    const isAndroid = /Android/i.test(navigator.userAgent);
-    const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent)
-      || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-    const idleLabel = (isAndroid && !isIOS) ? "نسخ وفتح تطبيق المشقاص" : "نسخ رقم الحساب";
-    const appIntent = "intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=omqy.jawal;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Domqy.jawal;end";
-
-    document.getElementById("copyBtn").textContent = idleLabel;
-
     function copyAccount() {
       const accountText = document.getElementById("accountNumber").textContent.trim();
       const statusEl = document.getElementById("statusMsg");
@@ -185,11 +177,8 @@
         btnEl.textContent = "تم النسخ ✓";
         setTimeout(() => {
           statusEl.classList.remove("show");
-          btnEl.textContent = idleLabel;
+          btnEl.textContent = "نسخ رقم الحساب";
         }, 2500);
-        if (isAndroid && !isIOS) {
-          setTimeout(() => { window.location.href = appIntent; }, 400);
-        }
       };
 
       if (navigator.clipboard && window.isSecureContext) {
